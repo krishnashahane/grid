@@ -6,10 +6,12 @@ import { initStore } from './app/store';
 import { App } from './app/App';
 import { ErrorBoundary } from './app/components/ErrorBoundary';
 import { loadLocal, STORAGE_KEY } from './app/actions';
-import { loadSample } from './app/sample';
+import { isUntouchedDemo } from './app/legacyDemo';
 
 const wb = new Workbook();
-const saved = loadLocal();
+// start blank unless this browser holds the visitor's own work
+const stored = loadLocal();
+const saved = isUntouchedDemo(stored) ? null : stored;
 let restored = false;
 if (saved) {
   try {
@@ -33,22 +35,6 @@ createRoot(document.getElementById('root')!).render(
     </ErrorBoundary>
   </React.StrictMode>,
 );
-
-// first visit: show a populated example so every feature is discoverable
-if (!restored) {
-  setTimeout(() => {
-    loadSample();
-    // remove the empty starter sheet so the sample is the only sheet
-    const first = wb.sheets[0];
-    if (wb.sheets.length > 1 && first.cells.size === 0) {
-      wb.removeSheet(first.id);
-    }
-    wb.title = 'Sales overview';
-    wb.loadJSON(wb.serialize(store.state.sheetId));
-    store.set({ sheetId: wb.sheets[0].id });
-    store.select(1, 0);
-  }, 0);
-}
 
 setTimeout(() => (document.querySelector('.grid-host') as HTMLElement)?.focus(), 50);
 

@@ -18,7 +18,7 @@ No account, no server, no tracking.
 - **Private.** Workbooks stay on your machine. The app has no backend and loads no third-party scripts.
 - **Capable.** 200+ functions, dynamic arrays, pivot tables, charts, forecasting and what-if analysis.
 - **Fast.** The grid is drawn on canvas, and an edit recalculates only the cells it affects.
-- **Ready to use.** The first launch opens a sample workbook, and your work saves automatically in the browser.
+- **Ready to use.** It opens to a blank sheet, and your work saves automatically in the browser. To explore with example data, choose **File → Load sample data**.
 
 ![A summary sheet with formulas, in-cell trend charts, a doughnut chart and a column chart](docs/summary.png)
 
@@ -38,6 +38,8 @@ No account, no server, no tracking.
 A sheet holds up to 5,000,000 rows × 18,278 columns. GRID does not read or write `.xlsx` files; use CSV to exchange data with other spreadsheet apps.
 
 ### Try these formulas
+
+Load the sample data first, then type these into an empty column of the Sales sheet.
 
 ```text
 =SORT(UNIQUE(B2:B61))                      list each region once, in order
