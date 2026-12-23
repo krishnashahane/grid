@@ -1,7 +1,7 @@
 {
   "name": "grid",
   "version": "0.1.0",
-  "description": "GRID — a modern, high-performance spreadsheet application",
+  "description": "Powerful spreadsheets, private by design. A fast spreadsheet that runs entirely in the browser.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -p . && vite build",
@@ -13,13 +13,13 @@
     "type": "git",
     "url": "git+https://github.com/krishnashahane/grid.git"
   },
-  "author": "",
+  "author": "Krishna Shahane",
   "license": "MIT",
   "type": "module",
   "bugs": {
     "url": "https://github.com/krishnashahane/grid/issues"
   },
-  "homepage": "https://github.com/krishnashahane/grid#readme",
+  "homepage": "https://grid-indol-psi.vercel.app",
   "dependencies": {
     "lucide-react": "^1.80.0",
     "react": "^19.3.1",

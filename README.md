@@ -1,95 +1,111 @@
+<div align="center">
+
 # GRID
 
-A fast, modern spreadsheet that runs in the browser. It has a real formula engine,
-dynamic arrays, pivot tables, charts and data-analysis tools, all in a calm,
-keyboard-friendly interface with light and dark themes.
+**Powerful spreadsheets, private by design.**
 
-**Live app: https://grid-indol-psi.vercel.app**
+A fast, modern spreadsheet that runs entirely in your browser.<br>
+No account, no server, no tracking.
 
-![GRID](docs/screenshot.jpg)
+[**Open the live app**](https://grid-indol-psi.vercel.app) · [Formula guide](docs/COMPATIBILITY.md) · [Report a bug](https://github.com/krishnashahane/grid/issues)
 
-## Highlights
+</div>
 
-**Calculation engine**
-- A real tokenizer and parser that builds a syntax tree. There is no `eval` and no string-substitution trickery.
-- A dependency graph with **incremental, topologically ordered recalculation**. Only the cells affected by an edit are recomputed, and long dependency chains are handled iteratively, so deep chains cannot overflow the stack.
-- **Circular reference detection**, reported in the status bar, with `#CIRC!` on the affected cells.
-- **Dynamic arrays**: results spill into neighbouring cells, show `#SPILL!` when the spill area is blocked, and operators and scalar functions broadcast over arrays.
-- Relative, absolute and mixed references (`A1`, `$A$1`, `A$1`, `$A1`), whole columns and rows (`A:A`, `3:3`), cross-sheet references (`'Q1 Data'!B2:B90`), named ranges and `LET`.
-- References stay correct when rows or columns are inserted or deleted, when sheets are renamed or deleted, and when cells are moved, sorted, copied or filled.
-- Full error propagation, with a plain-language explanation of every error.
-- **200+ functions** across math, logical, lookup, text, statistical, date & time, dynamic-array, financial and information categories. They include `XLOOKUP`, `XMATCH`, `FILTER`, `SORT`, `SORTBY`, `UNIQUE`, `SEQUENCE`, `TEXTSPLIT`, `SUMIFS`, `COUNTIFS`, `IRR`, `XIRR`, `RATE`, `NETWORKDAYS`, `DATEDIF` and many more.
+![GRID showing a sales sheet with filters, data bars and conditional formatting](docs/screenshot.jpg)
 
-**Editing**
-- A canvas-rendered grid with smooth scrolling, zoom from 50 % to 200 %, frozen panes, and 5,000,000 rows × 18,278 columns.
-- In-cell and formula-bar editing with **function autocomplete**, **argument hints**, **colour-matched reference highlighting**, **point-and-click / arrow-key reference entry** and F4 to cycle `$` anchoring.
-- Multi-range selection, the fill handle (it extends number, date, text+number, month and weekday series, and shifts formulas), drag to move cells, copy/cut/paste with paste-values, paste-formats and transpose, and `Ctrl+Enter` to fill a selection.
-- Undo and redo for every operation, including structural changes.
-- Find and replace across one or all sheets, in values or in formulas.
-- Resizing and auto-fit, hiding and unhiding, inserting and deleting rows and columns, sheet management (add, rename, duplicate, reorder, colour, delete).
-- Rich formatting: fonts, sizes, bold, italic, underline, strike, colours, fills, borders, alignment, wrapping, and a full number-format engine (currency, accounting, percent, scientific, dates, times, durations, custom codes with colours and sections).
-- Comments on cells, a command palette (`Ctrl/⌘+K`) that searches commands, functions and cell contents, and a formula view.
+## Why GRID
 
-**Data analysis**
-- **Pivot tables** with row, column and value fields and eight aggregations, refreshable, plus **pivot charts**.
-- **Sparklines**: `=SPARKLINE(B2:M2, "line")` draws a miniature line, area, column, win/loss or bar chart inside a cell. It stays live with the data and marks the high, low and last points.
-- **Charts**: column, bar, stacked, line, area, pie, doughnut and scatter. They stay linked to live data and can be dragged and resized.
-- **Row and column grouping**: nested outline groups with +/− toggles in the headers, collapse/expand all, and `Alt+Shift+→` / `Alt+Shift+←` to group and ungroup.
-- Filters with value lists and conditions, an **advanced filter** with AND/OR rules (filter in place or copy out), and **multi-column sorting**.
-- **Conditional formatting**: comparisons, text rules, top/bottom N, above/below average, duplicates and uniques, date rules, custom formulas, colour scales and data bars.
-- **Data validation**: dropdown lists (typed or from a range), number, whole-number, date and text-length rules, checkboxes and custom formulas, with either reject or warn behaviour.
-- **What-if analysis**: goal seek, plus a scenario manager with a summary report.
-- **Statistics**: descriptive statistics, correlation matrix, and a linear-trend **forecast** with 95 % prediction intervals and a chart.
-- **Data cleaning**: remove or highlight duplicates, trim, remove hidden characters, change case, convert text to numbers, fill blanks down, remove blank rows, split text to columns, and live `SUBTOTAL` reports.
-- **Import / export**: CSV and TSV import with delimiter detection, CSV/TSV export, and a native `.grid` workbook format. Drag a file onto the window to open it. Work is saved automatically in the browser.
+- **Private.** Workbooks stay on your machine. The app has no backend and loads no third-party scripts.
+- **Capable.** 200+ functions, dynamic arrays, pivot tables, charts, forecasting and what-if analysis.
+- **Fast.** The grid is drawn on canvas, and an edit recalculates only the cells it affects.
+- **Ready to use.** The first launch opens a sample workbook, and your work saves automatically in the browser.
 
-**Security and reliability**
-- Runs entirely in the browser. Workbooks never leave your machine, and there is no server, tracking or third-party code.
-- Every file you open, and the browser autosave, is validated before it loads. Malformed, oversized or hostile content is rejected or stripped, and a failed open never damages the workbook you already have.
-- Exported CSV neutralises formula-like text, so the file can't run commands when it is opened in another spreadsheet app.
-- Formulas can't exhaust memory: array-generating functions are size-capped and spills are bounded.
-- The production site ships a strict Content Security Policy (no inline or third-party scripts), HSTS, anti-framing, `nosniff`, `no-referrer`, a locked-down Permissions Policy and cross-origin isolation. All of it is configured in `vercel.json`, and `npm run preview` serves the same headers locally.
-- If something unexpected happens, a recovery screen lets you download a backup instead of losing work. An unreadable autosave is kept rather than overwritten.
+![A summary sheet with formulas, in-cell trend charts, a doughnut chart and a column chart](docs/summary.png)
 
-**Accessibility**
-- Screen readers announce the active cell's address, value, formula and comment as you move.
-- Visible keyboard focus, `prefers-reduced-motion` and high-contrast (forced colours) support, and labelled controls throughout.
+## Features
 
-## Getting started
+| Area | What you get |
+| --- | --- |
+| **Formulas** | 200+ functions including `XLOOKUP`, `FILTER`, `SORT`, `UNIQUE`, `SUMIFS`, `LET` and `XIRR`. Spilling arrays, named ranges, cross-sheet references and circular-reference detection. |
+| **Editing** | Function autocomplete, argument hints, coloured reference highlighting, fill handle, multi-range selection, find and replace, comments, and undo/redo. |
+| **Formatting** | Fonts, colours, borders, custom number formats, conditional formatting, colour scales and data bars. |
+| **Analysis** | Pivot tables, goal seek, scenarios, descriptive statistics, correlation, and forecasts with 95% prediction intervals. |
+| **Charts** | Column, bar, stacked, line, area, pie, doughnut and scatter, plus in-cell `SPARKLINE` charts. All stay linked to live data. |
+| **Data tools** | Filters, multi-column sorting, validation and dropdowns, row and column grouping, subtotals, duplicate removal and text clean-up. |
+| **Files** | CSV and TSV import and export, and a native `.grid` workbook format. Drag a file onto the window to open it. |
+| **Accessibility** | Screen-reader announcements, visible keyboard focus, and reduced-motion and high-contrast support. Light and dark themes. |
+
+A sheet holds up to 5,000,000 rows × 18,278 columns. GRID does not read or write `.xlsx` files; use CSV to exchange data with other spreadsheet apps.
+
+### Try these formulas
+
+```text
+=SORT(UNIQUE(B2:B61))                      list each region once, in order
+=SUMIFS(G2:G61, B2:B61, "West")            total revenue for one region
+=XLOOKUP("Laptop", D2:D61, F2:F61)         look up a price
+=SPARKLINE(G2:G61, "column")               draw a chart inside a cell
+```
+
+### Useful shortcuts
+
+On Windows and Linux, use `Ctrl` in place of `⌘`.
+
+| Keys | Action |
+| --- | --- |
+| `⌘K` | Search commands, functions and cell contents |
+| `F2` | Edit the active cell |
+| `F4` | Cycle `$` anchors while editing a reference |
+| `⌘D` / `⌘R` | Fill down / fill right |
+| `Alt` `=` | AutoSum |
+| `⌘F` / `⌘H` | Find / replace |
+
+The keyboard icon in the top bar shows the full list.
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 22.12 or later in the 22 series, or Node.js 24.
 
 ```bash
-npm install
-npm run dev        # start the app at http://localhost:5173
-npm test           # run the engine and feature test suites
-npm run build      # type-check and produce a production build in dist/
+git clone https://github.com/krishnashahane/grid.git
+cd grid
+npm ci
+npm run dev
 ```
 
-The first launch opens a sample workbook so every feature is easy to try.
+Then open http://localhost:5173.
 
-## Architecture
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm test` | Run the engine, feature and performance tests |
+| `npm run build` | Type-check and build for production into `dist/` |
+| `npm run preview` | Serve the production build with the production security headers |
 
-```
+## How it works
+
+GRID is written in TypeScript with React. The calculation engine is pure TypeScript and does not depend on the UI.
+
+```text
 src/
-  engine/              pure TypeScript, no UI dependencies
-    parser.ts          tokenizer, parser, printer, reference transforms
-    evaluate.ts        evaluator, function registry, array broadcasting
-    workbook.ts        sheets, dependency graph, recalculation, spills, undo/redo, persistence
-    functions/         function library by category
-    format.ts          number-format engine
-    dates.ts           date serials and parsing
-    features/          filters, conditional formats, validation, autofill, pivots, analysis, CSV
-  app/
-    render.ts          canvas renderer (panes, text overflow, formats, selection, highlights)
-    components/        grid, formula editor, toolbar, panels, charts, dialogs
-tests/                 engine, feature and performance tests
-docs/                  compatibility notes and the reverse-engineering log
+  engine/          parser, evaluator, dependency graph, undo/redo, number formats
+    functions/     function library, grouped by category
+    features/      filters, pivots, validation, autofill, analysis, CSV
+  app/             state, actions and the canvas renderer
+    components/    grid, formula editor, toolbar, panels, charts, dialogs
+tests/             engine, feature and performance tests
+docs/              formula guide and screenshots
 ```
 
-## Documentation
+Formulas are parsed into a syntax tree and never passed to `eval`. A dependency graph decides which cells to recalculate, and in what order.
 
-- [Formula compatibility and documented differences](docs/COMPATIBILITY.md)
-- [Reverse-engineering investigation log](docs/REVERSE_ENGINEERING.md)
+## Security
+
+- Opened files and the browser autosave are validated before they load.
+- Exported CSV neutralises formula-like text, so it cannot run as a formula in another app.
+- The live site sends a strict Content Security Policy and other protective headers, all defined in [`vercel.json`](vercel.json).
+
+Browser storage can be cleared, so download a `.grid` copy of anything important.
 
 ## License
 
-MIT
+[MIT](LICENSE)

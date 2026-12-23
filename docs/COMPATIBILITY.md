@@ -52,7 +52,6 @@ lists the conventions GRID implements and every **known, deliberate difference**
 
 ## Function coverage
 
-Run `functionList()` from `src/engine/functions` (or open **Insert → Function**)
-for the complete, searchable list with signatures and descriptions. Every
-category requested in the product specification is covered and tested in
-`tests/engine.test.ts`.
+Open **Insert → Function** in the app for the complete, searchable list with
+signatures and descriptions. The engine is tested in
+[`tests/engine.test.ts`](../tests/engine.test.ts).
